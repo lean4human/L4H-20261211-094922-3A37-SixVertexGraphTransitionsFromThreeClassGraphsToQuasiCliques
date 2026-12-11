@@ -24,6 +24,30 @@
           "value": "判定这个六顶点图的全局渐近极值类型，询问是否有一个密度分界点，把由三类图的内部参数达到最优的区间与由准团达到最优的区间分开。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower interval includes zero and the threshold. The upper interval includes the threshold and one. At the threshold the same profile maximum is attained with an interior parameter and with parameter one. Parameter zero is excluded from the lower branch.",
+        "correspondence": {
+          "conclusion": "For every density up to and including the threshold, an interior three-class parameter attains the global upper boundary. For every density from that same threshold through one, the quasi-clique attains the same boundary.",
+          "correspondence": "The zero-based edge list preserves the labelled graph. Ordered adjacency gives twice the edge count, and the finite sums count all edge-preserving maps. Membership and domination in the vertical profile section are both retained by IsGreatest.",
+          "definitions": "Use the six edges from Section Three, the normalized homomorphism count of Section Two, the profile closure of Section Five, and the three-class construction of Section Two. Lemma One identifies the asymptotic homomorphism density with the finite sum over admissible vertex colourings.",
+          "hypotheses": "The small graph is fixed. Hosts are nonempty finite simple graphs. Edge densities are real and lie between zero and one inclusive. The threshold and each low-density witness parameter lie strictly between zero and one.",
+          "reviewer": "site-review-0ftely05WMI_vSoDr0ocYlTqNwzxO5vhEDVL5B5x6Cg",
+          "scope": "The statement asserts attainment by the specified constructions. It permits multiple maximizers and imposes no monotone selection. The scope is the named graph in the authors' unnumbered type TK conjecture, with no assumption of their numbered conjectures.",
+          "source_statement": "In Section Five, printed page fourteen, Day and Sarkar conjecture that the graph of Section Three, subsection one, is of type TK. The type definition on the same page gives the two closed density intervals and a common threshold strictly between zero and one."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sums, simple graphs, real square roots and closure. The source justification of the colouring formula is Lemma One. The seven-vertex Trureturing result addresses a separate conjecture and supplies no hypothesis to the target.",
+        "domains": "Lean ranges over all positive natural host orders with simple graphs on finite vertex sets. The profile lies in the real plane. The threshold, edge density and three-class parameters are real. All three colour classes may have zero weight at a degenerate endpoint.",
+        "evidence": {
+          "audit_sha256": "88fc4e5568eff6351fa8ed21fb9f7a67efbd200135d831a1359946fd7b00908f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30e9b8e10e1083713c03032a7f520ff479910d070e29246a40dd7d01cfeb6a29"
+        },
+        "nonvacuity": "At each density the quasi-clique sequence supplies a point in the profile slice, and the profile is a closed subset of the unit square. Each slice therefore has a maximum. Both intervals contain interior densities for every permitted threshold.",
+        "preparer": "site-publication-3ccb55e64f77d2ec300803dfef61f5f76029a5ce",
+        "reviewer": "site-review-0ftely05WMI_vSoDr0ocYlTqNwzxO5vhEDVL5B5x6Cg",
+        "source_sha256": "7697853caf99451b4584cb4232f7ac6fbe2bce4d2f5b9963332deeffa63476c9",
+        "target_digest": "e1f49c8911ed15031290d3a5e2e2a4149644e70eb44af908718c991bdd630b54"
+      },
       "source": {
         "authors": [
           "A. Nicholas Day",
@@ -35,7 +59,7 @@
         "revision": "3ccb55e64f77d2ec300803dfef61f5f76029a5ce",
         "sha256": "7697853caf99451b4584cb4232f7ac6fbe2bce4d2f5b9963332deeffa63476c9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1f49c8911ed15031290d3a5e2e2a4149644e70eb44af908718c991bdd630b54"
     }
   }
