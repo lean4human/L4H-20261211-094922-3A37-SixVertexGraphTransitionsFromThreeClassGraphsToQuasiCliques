@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G_6$ be the graph on $\\{1,2,3,4,5,6\\}$ with edge set\n$$\n\\bigl\\{\\{1,2\\},\\{1,3\\},\\{2,3\\},\\{3,4\\},\\{4,5\\},\\{4,6\\}\\bigr\\}.\n$$",
+      "id": "fixed-six-vertex-graph",
+      "lean_fragment": "  let respectsEdges {V : Type} (adj : V → V → Prop) (f : Fin 6 → V) : Prop :=\n    adj (f 0) (f 1) ∧ adj (f 0) (f 2) ∧ adj (f 1) (f 2) ∧\n      adj (f 2) (f 3) ∧ adj (f 3) (f 4) ∧ adj (f 3) (f 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal H$ be the class of finite nonempty simple graphs. For $H\\in\\mathcal H$ with $n$ vertices, let $\\operatorname{hom}(G_6,H)$ count all adjacency-preserving maps from $G_6$ to $H$, allowing noninjective maps. Set\n\n$$\np(H)=\\left(\\frac{2|E(H)|}{n^2},\\frac{\\operatorname{hom}(G_6,H)}{n^6}\\right),\n\\qquad\n\\mathcal P=\\overline{\\{p(H):H\\in\\mathcal H\\}}.\n$$",
+      "id": "all-hosts-and-profile",
+      "lean_fragment": "  let edgeDensity (n : ℕ) (H : SimpleGraph (Fin n)) : ℝ :=\n    let orderedEdges := Finset.univ.filter (fun p : Fin n × Fin n => H.Adj p.1 p.2)\n    (orderedEdges.card : ℝ) / (n : ℝ) ^ 2\n  let homDensity (n : ℕ) (H : SimpleGraph (Fin n)) : ℝ :=\n    let homomorphisms := Finset.univ.filter (respectsEdges H.Adj)\n    (homomorphisms.card : ℝ) / (n : ℝ) ^ 6\n  let profile : Set (ℝ × ℝ) :=\n    closure {p | ∃ (n : ℕ) (_hn : 0 < n) (H : SimpleGraph (Fin n)),\n      p = (edgeDensity n H, homDensity n H)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The closure is in $\\mathbb R^2$. The upper profile boundary at $\\beta\\in[0,1]$ is $F(\\beta)=\\max\\{d\\in\\mathbb R:(\\beta,d)\\in\\mathcal P\\}$.",
+      "id": "global-vertical-maximum",
+      "lean_fragment": "  let attains (beta q : ℝ) : Prop :=\n    IsGreatest {d : ℝ | (beta, d) ∈ profile} (tDensity beta q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\beta,q\\in[0,1]$, let $T_n(\\beta,q)$ be the three-class graph on $n$ vertices with yellow, red and blue classes of limiting proportions\n\n$$\ny=\\sqrt{\\beta}\\,q,\\qquad\nr=1-\\sqrt{1-\\beta(1-q^2)},\\qquad\nb=\\sqrt{1-\\beta(1-q^2)}-\\sqrt{\\beta}\\,q.\n$$",
+      "id": "three-class-proportions",
+      "lean_fragment": "  let weight (beta q : ℝ) (a : Fin 3) : ℝ :=\n    let yellow := Real.sqrt beta * q\n    let nonred := Real.sqrt (1 - beta * (1 - q ^ 2))\n    if a = 0 then 1 - nonred else if a = 1 then yellow else nonred - yellow",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The yellow and red classes each span a clique. The blue class is independent. The red class is fully joined to both other classes, and there are no yellow–blue edges. At $q=1$ this gives the quasi-clique in the limit.\n\nLet $\\mathcal C$ be the set of maps $c:V(G_6)\\to\\{R,Y,B\\}$ that send the endpoints of each edge either to a pair with at least one red endpoint or to a pair with both endpoints yellow. With $w_R=r$, $w_Y=y$ and $w_B=b$, the limiting density is",
+      "id": "admissible-colourings",
+      "lean_fragment": "  let classAllowed (a b : Fin 3) : Prop :=\n    a = 0 ∨ b = 0 ∨ (a = 1 ∧ b = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal C$ be the set of maps $c:V(G_6)\\to\\{R,Y,B\\}$ that send the endpoints of each edge either to a pair with at least one red endpoint or to a pair with both endpoints yellow. With $w_R=r$, $w_Y=y$ and $w_B=b$, the limiting density is\n\n$$\nt_T(\\beta,q)\n=\\lim_{n\\to\\infty}\\frac{\\operatorname{hom}(G_6,T_n(\\beta,q))}{n^6}\n=\\sum_{c\\in\\mathcal C}\\prod_{v\\in V(G_6)} w_{c(v)}.\n$$",
+      "id": "limiting-homomorphism-density",
+      "lean_fragment": "  let tDensity (beta q : ℝ) : ℝ :=\n    (Finset.univ.filter (respectsEdges classAllowed)).sum\n      (fun f => Finset.univ.prod (fun i => weight beta q (f i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Day and Sarkar conjectured that $G_6$ has type $\\mathrm{TK}$. Is there a threshold $\\gamma\\in(0,1)$ satisfying both of the following?",
+      "id": "common-interior-threshold",
+      "lean_fragment": "  exact ∃ gamma ∈ Set.Ioo (0 : ℝ) 1,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $\\beta\\in[0,\\gamma]$, there exists $q\\in(0,1)$ for which $t_T(\\beta,q)=F(\\beta)$.",
+      "id": "lower-interval-interior-attainment",
+      "lean_fragment": "    (∀ beta ∈ Set.Icc (0 : ℝ) gamma,\n      ∃ q ∈ Set.Ioo (0 : ℝ) 1, attains beta q) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $\\beta\\in[\\gamma,1]$, the quasi-clique is optimal, so $t_T(\\beta,1)=F(\\beta)$.",
+      "id": "upper-interval-quasi-clique-attainment",
+      "lean_fragment": "    (∀ beta ∈ Set.Icc gamma (1 : ℝ), attains beta 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $F(\\beta)$ is the global upper profile boundary defined below. The first condition allows $q$ to depend on $\\beta$. Both conditions apply at $\\beta=\\gamma$.",
+      "id": "shared-endpoint",
+      "lean_fragment": "  exact ∃ gamma ∈ Set.Ioo (0 : ℝ) 1,\n    (∀ beta ∈ Set.Icc (0 : ℝ) gamma,\n      ∃ q ∈ Set.Ioo (0 : ℝ) 1, attains beta q) ∧\n    (∀ beta ∈ Set.Icc gamma (1 : ℝ), attains beta 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ccb55e64f77d2ec300803dfef61f5f76029a5ce",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjectured transition by requiring an interior three-class parameter at each density up to a common threshold and the quasi-clique at every density from that threshold onward. Both constructions must attain the global upper profile boundary at the threshold.",
+      "credit": "A. Nicholas Day and Amites Sarkar posed this conjecture in Section Five of the first version of their 2019 preprint, published in 2021. Nagy posed the earlier general question that motivated their paper.",
+      "motivation": "Day and Sarkar found that, at small positive edge densities, a three-class construction beats both the quasi-clique and the quasi-star for their six-vertex example. This conjecture asks how the best attainable density over all host graphs changes as the edge density rises.",
+      "statement": "Let $G_6$ be the graph on $\\{1,2,3,4,5,6\\}$ with edge set\n$$\n\\bigl\\{\\{1,2\\},\\{1,3\\},\\{2,3\\},\\{3,4\\},\\{4,5\\},\\{4,6\\}\\bigr\\}.\n$$\nDay and Sarkar conjectured that $G_6$ has type $\\mathrm{TK}$. Is there a threshold $\\gamma\\in(0,1)$ satisfying both of the following?\n\n- For every $\\beta\\in[0,\\gamma]$, there exists $q\\in(0,1)$ for which $t_T(\\beta,q)=F(\\beta)$.\n- For every $\\beta\\in[\\gamma,1]$, the quasi-clique is optimal, so $t_T(\\beta,1)=F(\\beta)$.\n\nHere $F(\\beta)$ is the global upper profile boundary defined below. The first condition allows $q$ to depend on $\\beta$. Both conditions apply at $\\beta=\\gamma$.",
+      "title": "Day and Sarkar’s type TK conjecture for the six-vertex graph"
+    },
+    "zh": {
+      "contribution": "冻结目标要求存在一个共同的密度分界点。分界点以下的每个密度都有一个三类图内部参数达到全局最优，分界点以上由准团达到全局最优，并且两种构造在分界点均达到全局最优。",
+      "credit": "A. Nicholas Day 和 Amites Sarkar 在二〇一九年预印本第一版第五节提出这一猜想，论文于二〇二一年发表。Nagy 提出的较早一般问题是该论文的研究背景。",
+      "motivation": "Day 和 Sarkar 对这个六顶点图证明，在很小的正边密度下，一种三类图构造优于准团和准星。这个猜想进一步询问，随着边密度升高，在所有宿主图中能够达到的最优值可由哪些构造实现。",
+      "statement": "令 $G_6$ 为顶点集 $\\{1,2,3,4,5,6\\}$ 上的图，边集为\n$$\n\\bigl\\{\\{1,2\\},\\{1,3\\},\\{2,3\\},\\{3,4\\},\\{4,5\\},\\{4,6\\}\\bigr\\}.\n$$\nDay 和 Sarkar 猜测 $G_6$ 属于 $\\mathrm{TK}$ 型。是否存在分界密度 $\\gamma\\in(0,1)$，同时满足以下两条？\n\n- 对每个 $\\beta\\in[0,\\gamma]$，存在 $q\\in(0,1)$ 使得 $t_T(\\beta,q)=F(\\beta)$。\n- 对每个 $\\beta\\in[\\gamma,1]$，准团达到全局最优，即 $t_T(\\beta,1)=F(\\beta)$。\n\n这里 $F(\\beta)$ 是下文定义的全局上剖面边界。第一条中的 $q$ 可以随 $\\beta$ 改变。两条均适用于 $\\beta=\\gamma$。",
+      "title": "Day 与 Sarkar 关于六顶点图为 TK 型的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-094922-3A37-SixVertexGraphTransitionsFromThreeClassGraphsToQuasiCliques",
+  "review_scope": {
+    "boundary_cases": "The lower interval includes zero and the threshold. The upper interval includes the threshold and one. At the threshold the same profile maximum is attained with an interior parameter and with parameter one. Parameter zero is excluded from the lower branch.",
+    "correspondence": {
+      "conclusion": "For every density up to and including the threshold, an interior three-class parameter attains the global upper boundary. For every density from that same threshold through one, the quasi-clique attains the same boundary.",
+      "correspondence": "The zero-based edge list preserves the labelled graph. Ordered adjacency gives twice the edge count, and the finite sums count all edge-preserving maps. Membership and domination in the vertical profile section are both retained by IsGreatest.",
+      "definitions": "Use the six edges from Section Three, the normalized homomorphism count of Section Two, the profile closure of Section Five, and the three-class construction of Section Two. Lemma One identifies the asymptotic homomorphism density with the finite sum over admissible vertex colourings.",
+      "hypotheses": "The small graph is fixed. Hosts are nonempty finite simple graphs. Edge densities are real and lie between zero and one inclusive. The threshold and each low-density witness parameter lie strictly between zero and one.",
+      "reviewer": "site-review-0ftely05WMI_vSoDr0ocYlTqNwzxO5vhEDVL5B5x6Cg",
+      "scope": "The statement asserts attainment by the specified constructions. It permits multiple maximizers and imposes no monotone selection. The scope is the named graph in the authors' unnumbered type TK conjecture, with no assumption of their numbered conjectures.",
+      "source_statement": "In Section Five, printed page fourteen, Day and Sarkar conjecture that the graph of Section Three, subsection one, is of type TK. The type definition on the same page gives the two closed density intervals and a common threshold strictly between zero and one."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sums, simple graphs, real square roots and closure. The source justification of the colouring formula is Lemma One. The seven-vertex Trureturing result addresses a separate conjecture and supplies no hypothesis to the target.",
+    "domains": "Lean ranges over all positive natural host orders with simple graphs on finite vertex sets. The profile lies in the real plane. The threshold, edge density and three-class parameters are real. All three colour classes may have zero weight at a degenerate endpoint.",
+    "nonvacuity": "At each density the quasi-clique sequence supplies a point in the profile slice, and the profile is a closed subset of the unit square. Each slice therefore has a maximum. Both intervals contain interior densities for every permitted threshold.",
+    "preparer": "site-publication-3ccb55e64f77d2ec300803dfef61f5f76029a5ce",
+    "reviewer": "site-review-0ftely05WMI_vSoDr0ocYlTqNwzxO5vhEDVL5B5x6Cg",
+    "source_sha256": "7697853caf99451b4584cb4232f7ac6fbe2bce4d2f5b9963332deeffa63476c9",
+    "target_digest": "e1f49c8911ed15031290d3a5e2e2a4149644e70eb44af908718c991bdd630b54"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Nicholas Day",
+      "Amites Sarkar"
+    ],
+    "locator": "ArXiv preprint version one, Section Five, printed page fourteen, the definition of type TK and the authors’ conjecture about the six-vertex graph. Section Three, subsection one, printed pages eight and nine, defines and illustrates the graph.",
+    "path": "README.md",
+    "prior_credit": "A. Nicholas Day and Amites Sarkar posed this conjecture in their 2019 preprint, published in 2021. The conjecture arose from Nagy’s question on asymptotic subgraph maximisation at fixed edge density.",
+    "revision": "3ccb55e64f77d2ec300803dfef61f5f76029a5ce",
+    "sha256": "7697853caf99451b4584cb4232f7ac6fbe2bce4d2f5b9963332deeffa63476c9"
+  },
+  "source_digest": "7697853caf99451b4584cb4232f7ac6fbe2bce4d2f5b9963332deeffa63476c9",
+  "sources": {
+    "README.md": {
+      "sha256": "7697853caf99451b4584cb4232f7ac6fbe2bce4d2f5b9963332deeffa63476c9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let respectsEdges {V : Type} (adj : V → V → Prop) (f : Fin 6 → V) : Prop :=\n    adj (f 0) (f 1) ∧ adj (f 0) (f 2) ∧ adj (f 1) (f 2) ∧\n      adj (f 2) (f 3) ∧ adj (f 3) (f 4) ∧ adj (f 3) (f 5)\n  let edgeDensity (n : ℕ) (H : SimpleGraph (Fin n)) : ℝ :=\n    let orderedEdges := Finset.univ.filter (fun p : Fin n × Fin n => H.Adj p.1 p.2)\n    (orderedEdges.card : ℝ) / (n : ℝ) ^ 2\n  let homDensity (n : ℕ) (H : SimpleGraph (Fin n)) : ℝ :=\n    let homomorphisms := Finset.univ.filter (respectsEdges H.Adj)\n    (homomorphisms.card : ℝ) / (n : ℝ) ^ 6\n  let profile : Set (ℝ × ℝ) :=\n    closure {p | ∃ (n : ℕ) (_hn : 0 < n) (H : SimpleGraph (Fin n)),\n      p = (edgeDensity n H, homDensity n H)}\n  let weight (beta q : ℝ) (a : Fin 3) : ℝ :=\n    let yellow := Real.sqrt beta * q\n    let nonred := Real.sqrt (1 - beta * (1 - q ^ 2))\n    if a = 0 then 1 - nonred else if a = 1 then yellow else nonred - yellow\n  let classAllowed (a b : Fin 3) : Prop :=\n    a = 0 ∨ b = 0 ∨ (a = 1 ∧ b = 1)\n  let tDensity (beta q : ℝ) : ℝ :=\n    (Finset.univ.filter (respectsEdges classAllowed)).sum\n      (fun f => Finset.univ.prod (fun i => weight beta q (f i)))\n  let attains (beta q : ℝ) : Prop :=\n    IsGreatest {d : ℝ | (beta, d) ∈ profile} (tDensity beta q)\n  exact ∃ gamma ∈ Set.Ioo (0 : ℝ) 1,\n    (∀ beta ∈ Set.Icc (0 : ℝ) gamma,\n      ∃ q ∈ Set.Ioo (0 : ℝ) 1, attains beta q) ∧\n    (∀ beta ∈ Set.Icc gamma (1 : ℝ), attains beta 1)\n",
+    "state": "preparing",
+    "target_digest": "e1f49c8911ed15031290d3a5e2e2a4149644e70eb44af908718c991bdd630b54"
+  },
+  "target_id": "proposition"
+}

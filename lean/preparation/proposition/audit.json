@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each shift of a source label is in the range from zero through five. Orienting each undirected pair once suffices for the symmetric relations used.",
+      "clause": "fixed-six-vertex-graph",
+      "conclusion": "The predicate imposes edge preservation on precisely the listed edges. It permits two nonadjacent vertices to have the same image.",
+      "definitions": "The natural labelling from one through six is shifted down by one to Fin 6. The triangle, joining edge and two leaf edges are all preserved.",
+      "dependencies": "The fixed graph is used by both the finite-host count and the three-class colouring sum through the same edge predicate.",
+      "hypotheses": "The host adjacency is that of a simple graph, or the symmetric admissibility relation when the codomain consists of colours.",
+      "nonvacuity": "The triangle joined to a two-leaf star centre realizes precisely the specified list, and homomorphisms exist into any host containing a six-clique.",
+      "quantifiers": "The small graph is fixed with six vertices. The edge check covers each of the six prescribed edges for every candidate function.",
+      "scope_and_credit": "Day and Sarkar name the unlabelled graph in subsection one and give its labelling in Figure Two. The choice of labelling leaves the densities invariant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one is allowed and gives the zero point. The density-one limit is obtained from complete graphs of increasing order. The empty host is excluded.",
+      "clause": "all-hosts-and-profile",
+      "conclusion": "The closure of these points in the real plane is the global profile, which includes the asymptotic densities needed for both branches.",
+      "definitions": "Ordered adjacent pairs give twice the edge count. The second coordinate counts edge-preserving maps divided by the sixth power of the host order.",
+      "dependencies": "The six-edge predicate determines the filtered homomorphism set. Closure is taken before the vertical section at the specified density is formed.",
+      "hypotheses": "The host order is positive so both denominators are positive. SimpleGraph supplies symmetric adjacency and excludes loops.",
+      "nonvacuity": "Every finite host can be relabelled on a finite initial segment. Balanced blowups preserve both normalized coordinates and give arbitrarily large representatives.",
+      "quantifiers": "The closure is taken over every positive host order and every simple graph on that order. Homomorphism counting includes all functions from the six vertices.",
+      "scope_and_credit": "The coordinates and closure follow Day and Sarkar's upper profile definition over all hosts. The small fixed graph determines the sixth power.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The slice definition includes zero and one. No exact finite graph at density one is needed because the profile is closed.",
+      "clause": "global-vertical-maximum",
+      "conclusion": "The density of the indicated three-class graph equals the upper boundary exactly when it is the greatest element of the slice.",
+      "definitions": "The boundary is the maximum of that vertical section. IsGreatest expands to membership of the candidate and domination of all members.",
+      "dependencies": "The comparison depends on the all-host profile and the three-class density. The family-only supremum used in the numbered conjectures is a separate object.",
+      "hypotheses": "The slice uses exact equality of the first coordinate in the closed profile, so sequences with that limiting edge density contribute.",
+      "nonvacuity": "A quasi-clique sequence supplies a point at each density. Closedness and boundedness in the unit square ensure every slice has a greatest ordinate.",
+      "quantifiers": "At a fixed admitted density, IsGreatest checks the candidate against every real ordinate in the corresponding profile slice.",
+      "scope_and_credit": "Section Five defines the boundary before discussing the three-class family. The Lean greatest-element check retains that global comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter one the red weight vanishes. At density zero the blue weight is one for every parameter. At density one the blue weight vanishes.",
+      "clause": "three-class-proportions",
+      "conclusion": "These proportions give the stated limiting edge density because the red incident mass contributes twice the red weight minus its square and yellow contributes its square.",
+      "definitions": "Index zero is red and receives one minus the nonred square root. Index one is yellow and receives the square root of density times the parameter. Index two is blue and receives the remaining nonred weight.",
+      "dependencies": "The Lean weight expression uses real square roots and the original squared parameter. The source's floor omission concerns finite rounding only.",
+      "hypotheses": "On the specified domain the nonred square root is at least the yellow weight, because the difference of their squares is one minus the density.",
+      "nonvacuity": "The three weights are nonnegative and sum to one. Rounding the class sizes produces finite host sequences with these limiting proportions.",
+      "quantifiers": "The real density and parameter are each in the unit interval when the target uses the weights, and the class variable ranges over three values.",
+      "scope_and_credit": "These are the weights in Day and Sarkar's three-class construction. The red, yellow and blue order is a choice of finite indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Blue may meet red on an edge but cannot meet yellow or itself. Empty classes at endpoint parameters simply receive zero weight.",
+      "clause": "admissible-colourings",
+      "conclusion": "Applying the relation to the six-edge predicate selects the same colourings as the fractional independence weights in Lemma One.",
+      "definitions": "The allowed ordered pairs are exactly those with at least one red endpoint or two yellow endpoints. This gives red and yellow clique classes and an independent blue class.",
+      "dependencies": "With red, yellow and blue assigned weights zero, one half and one in the paper's fractional independence convention, the sum of endpoint values is at most one exactly on the allowed pairs.",
+      "hypotheses": "The rule concerns adjacency compatibility between classes. If two adjacent vertices map to the same actual host vertex, finite-host simplicity still excludes that map.",
+      "nonvacuity": "The all-red and all-yellow assignments both pass the compatibility test. Whether they contribute a positive summand depends on their class weights.",
+      "quantifiers": "A colouring assigns one of three classes to each of the six vertices, and the rule applies separately to each prescribed edge.",
+      "scope_and_credit": "The colour rule is the same as in the original three-class graph. The finite indices and direct logical disjunction replace the paper's fractional notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero class weight removes any product using that class. This keeps the formula valid at the quasi-clique and at the fully degenerate density endpoints.",
+      "clause": "limiting-homomorphism-density",
+      "conclusion": "The Lean filtered sum therefore agrees with the paper's limiting normalized homomorphism count used on both sides of the threshold.",
+      "definitions": "Each summand is the product over all six vertices of their chosen class proportions. Grouping vertices by colour yields the powers in Lemma One.",
+      "dependencies": "The sum uses the same fixed six-edge test and the three square-root proportions. Lemma One supplies the equivalence to the limit in the manuscript.",
+      "hypotheses": "For any fixed colouring, deviations from the product caused by finite rounding or edge collisions vanish after normalization by the sixth power of the host order.",
+      "nonvacuity": "The colouring set is finite and has compatible assignments. For these proportions it describes the ordinate of a realizable host sequence at the specified density.",
+      "quantifiers": "For each admitted edge density and parameter there is a finite sum over every compatible map of the six vertices into the three classes.",
+      "scope_and_credit": "The finite product is the original density definition expressed without a rounding convention. Equation Seven is a specialization used for a limited comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold may not equal zero or one. Neither side of the transition can be disposed of by choosing a trivial outer endpoint.",
+      "clause": "common-interior-threshold",
+      "conclusion": "The threshold witnesses both attainment conditions in one conjunction, with the lower and upper intervals meeting at that threshold.",
+      "definitions": "Set.Ioo is the open interval in the statement. The two density intervals below refer to the very same bound variable.",
+      "dependencies": "The binding structure connects the common threshold to both uses of attains and depends only on the density and profile definitions.",
+      "hypotheses": "The graph is fixed and the source conjecture places no numbered conjecture in the hypothesis of this instance.",
+      "nonvacuity": "Any admissible threshold gives both intervals positive length. The objective under comparison is defined for every density in them.",
+      "quantifiers": "There exists a single real threshold strictly between zero and one, chosen before any density or three-class parameter is quantified.",
+      "scope_and_credit": "The existence of this threshold for the six-vertex graph is Day and Sarkar's independent conjecture in the paragraph following the type definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Density zero and the threshold are included. The witness parameter cannot be either endpoint, even though distinct parameters may yield the same density.",
+      "clause": "lower-interval-interior-attainment",
+      "conclusion": "The three-class density for the chosen interior parameter is itself in the profile slice and at least every other ordinate in that slice.",
+      "definitions": "The lower interval is closed and the witness interval is open. The predicate attains means equality with the all-host maximum.",
+      "dependencies": "The local existential choice is under the universal density quantifier, and the comparison uses the full profile instead of only the three-class family.",
+      "hypotheses": "The scope fixes the six-vertex graph and a common threshold. No monotonicity, uniqueness or uniform parameter is assumed.",
+      "nonvacuity": "Every interior parameter has density zero at an edgeless host limit, where zero is the profile maximum. Positive densities still impose the global comparison.",
+      "quantifiers": "For every real density from zero through the threshold there exists a real parameter strictly between zero and one. The witness may vary with density.",
+      "scope_and_credit": "This is the T interval in the authors' type definition. Theorem Four compares with two candidate host families at small densities and leaves this assertion open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold belongs to the upper branch. At density one the clique fills the whole limit and the homomorphism density is one.",
+      "clause": "upper-interval-quasi-clique-attainment",
+      "conclusion": "The quasi-clique homomorphism density attains the global maximum throughout the upper interval. This is the K condition in the original definition.",
+      "definitions": "Parameter one leaves only a yellow clique of limiting proportion the square root of density and a blue independent class with no cross-edges.",
+      "dependencies": "The endpoint specialization uses the same weights, colour sum and greatest-element test as the first branch.",
+      "hypotheses": "The interval is closed and its lower bound is the same witness as in the first branch. The graph and profile are unchanged.",
+      "nonvacuity": "At each upper density the quasi-clique supplies a profile point. The claim additionally requires that this point bound every ordinate at that density.",
+      "quantifiers": "For every edge density from the shared threshold through one, the branch uses the predetermined parameter one.",
+      "scope_and_credit": "Day and Sarkar's definition includes the whole closed upper interval. Earlier high-density optimization results do not identify its junction with the T interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two closed intervals meet at exactly the threshold. The use of a strict interval for the parameter still excludes parameter one as the interior witness.",
+      "clause": "shared-endpoint",
+      "conclusion": "At this density the interior construction and the quasi-clique both attain the same global maximum. No uniqueness of the maximizer is asserted.",
+      "definitions": "Both Set.Icc intervals include their endpoints, and both calls compare to the same greatest ordinate at the threshold.",
+      "dependencies": "The common endpoint follows directly from the closed bounds and conjunction. No extra hypothesis equating the two density values is introduced.",
+      "hypotheses": "The threshold is strictly internal, so it has the membership required by both density intervals. Each branch retains its own parameter condition.",
+      "nonvacuity": "Both branches have an actual density in common, and the profile slice already contains an ordinate from the quasi-clique construction.",
+      "quantifiers": "The same existential threshold is substituted into both universally quantified branches, with a separate interior parameter witness available there.",
+      "scope_and_credit": "The explicit closed intervals in the paper determine the shared-endpoint requirement even though the surrounding discussion uses the word partition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30e9b8e10e1083713c03032a7f520ff479910d070e29246a40dd7d01cfeb6a29",
+  "repository": "lean4human/L4H-20261211-094922-3A37-SixVertexGraphTransitionsFromThreeClassGraphsToQuasiCliques",
+  "reviewer_operation": "site-review-0ftely05WMI_vSoDr0ocYlTqNwzxO5vhEDVL5B5x6Cg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed source is the unnumbered type TK conjecture about the six-vertex graph in Section Five, printed page fourteen, of the first Day and Sarkar preprint. The original graph, host coordinates, closure, maximum, three proportions and full weighted density definition are covered by the definitional clauses. The remaining clauses record the common interior threshold, both universal closed density ranges, the density-dependent interior witness on the lower side, the quasi-clique on the upper side and their common endpoint. The target is the affirmative conjecture. Section Five separately asks about global equality for all graphs, monotonicity within the three-class family, sparse asymptotic equality and the existence of a type STK graph. Those have their own statements and are outside the six-vertex target.",
+  "source_digest": "7697853caf99451b4584cb4232f7ac6fbe2bce4d2f5b9963332deeffa63476c9",
+  "target_id": "proposition"
+}
